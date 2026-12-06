@@ -38,7 +38,7 @@ if (hdr) {
 const ftr = document.getElementById("foot");
 if (ftr) {
   ftr.innerHTML = `<div class="wrap">
-    <div><img src="img/logo-white.png" alt="ACE Consulting Group" width="97" height="44" loading="lazy">
+    <div><img src="img/logo-white.png" alt="ACE Consulting Group" width="97" height="44">
       <p>A student-run, pro bono consulting group at the University of Waterloo, helping start-ups in Kitchener-Waterloo and beyond since ${SITE.founded}.</p>
       <div class="soc"><a href="${SITE.linkedin}" aria-label="LinkedIn">${ICON.linkedin}</a><a href="${SITE.instagram}" aria-label="Instagram">${ICON.instagram}</a>
       <a href="${SITE.facebook}" aria-label="Facebook">${ICON.facebook}</a><a href="mailto:${SITE.email}" aria-label="Email">${ICON.mail}</a></div></div>
