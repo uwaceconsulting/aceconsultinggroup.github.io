@@ -56,16 +56,27 @@
 <section class="band snug navyband">
   <div class="wrap split cta">
     <div class="stack-sm"><h2 data-split>Are you an ACE alum?</h2><p class="lead" data-reveal>We’d love to feature your story. Tell us where your career has taken you, and how your time at ACE helped shape the path that got you there.</p></div>
-    <div class="btns"><a class="btn" href="contact.html">Share your story</a></div>
+    <!-- ponytail: native <details> is the dropdown, no toggle JS. js/site.js only sends the form in place -->
+    <details class="alum-drop">
+      <summary class="btn">Share your story</summary>
+      <form class="alum-form" action="https://api.web3forms.com/submit" method="POST" data-web3>
+        <!-- Web3Forms access key: public by design, it only lets this form email the inbox it was made for (info@). Get/replace at web3forms.com -->
+        <input type="hidden" name="access_key" value="889a42e8-7bbf-4b50-8e10-cd5009f4c4ac">
+        <input type="hidden" name="subject" value="Alumni story: new submission from the ACE website">
+        <input type="hidden" name="from_name" value="ACE website">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p>Leave your details and we’ll reach out to set up a call and build your story for the alumni blog.</p>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+        <label>Availability<textarea name="availability" rows="3" placeholder="e.g. weekday evenings after 6pm ET" required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </details>
   </div>
 </section>
 
-<section class="band snug involved">
-  <div class="wrap stack-sm">
-    <h2>Stay involved</h2>
-    <p class="lead" data-reveal>We’re always looking for alumni to get involved, whether that’s writing a blog post, sitting in on a case dry run, or something else. Email us at <a data-email href="#">info@aceconsultinggroup.ca</a>.</p>
-  </div>
-</section>
 </main>
 <footer class="foot" id="foot"></footer>
 <script src="js/content.js"></script>

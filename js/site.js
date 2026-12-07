@@ -148,6 +148,20 @@ if (casesEl) {
     e.preventDefault();
   });
 }
+/* Alumni "Share your story" form: send to Web3Forms in place (no page change). Without JS the form still POSTs and Web3Forms shows its own thank-you page */
+document.querySelectorAll("form[data-web3]").forEach(f => f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = f.querySelector(".form-msg"), btn = f.querySelector("[type=submit]");
+  btn.disabled = true; msg.textContent = "Sending…";
+  try {
+    const r = await fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) });
+    const j = await r.json();
+    if (!j.success) throw new Error(j.message);
+    f.reset(); msg.textContent = "Thanks! We got it and will be in touch to set up a call.";
+  } catch {
+    msg.innerHTML = `That didn’t send. Please email us at <a href="mailto:${SITE.email}">${SITE.email}</a>.`;
+  } finally { btn.disabled = false; }
+}));
 /* Links that leave the site (client form, LinkedIn, Instagram...) open in a new tab. Set at click time so it also covers links built by any script. */
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("a[href]");
