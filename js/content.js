@@ -18,12 +18,11 @@
 const SITE = {
   email: "info@aceconsultinggroup.ca",
   clientForm: "https://docs.google.com/forms/d/e/1FAIpQLSeB7t0jvC7NAgVkutJ2HfMzA49WUPlTo-IqkXVQ68EIAkku1Q/viewform",
-  storyForm: "", // paste the alumni story Google Form link here once it exists
   linkedin: "https://www.linkedin.com/company/aceconsultinggroup/",
   instagram: "https://www.instagram.com/aceconsultinggroup/",
   facebook: "https://www.facebook.com/uwaceconsulting/",
   founded: 2009,
-  alumniCount: 114,
+  alumniCount: 142,
   clientsCount: "100+"
 };
 
@@ -329,7 +328,7 @@ const CASES = [
     challenge: "A VR company wanted new markets and revenue streams but didn't know which were viable.",
     approach: "Analysed economic drivers, growth risks, competitors and outlook in each feasible market.",
     outcome: "Short- and long-term strategies naming which segments to target, why, and how to win clients there." },
-  { industry: "Not-for-profit healthcare", services: "Strategy, market research",
+  { industry: "Non-profit healthcare", services: "Strategy, market research",
     challenge: "A non-profit building data systems for care providers in conflict zones needed steadier revenue.",
     approach: "Studied the health-data market, its players and segments, then use cases, risks and pricing.",
     outcome: "The segments most likely to value its data, the value proposition for each, and pricing approaches." },
